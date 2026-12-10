@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CSsharkFree — сервер CS2</title>
+<meta name="claude:search" content="Сайт українського сервера Counter-Strike 2 під назвою CSsharkFree з іконою акули. Синьо-чорний темний дизайн, IP для підключення, тарифи Free, VIP за 100 грн і Premium за 200 грн, демо кольорового ніка та звуків влучання, інструкція підключення, правила.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#050A14;--panel:#0C1526;--line:#182A47;--text:#E6EEF9;--muted:#8FA3BF;--accent:#2AA7FF;--accent2:#6FE0FF;--ink:#04111F;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 420px at 80% -10%,#0E2A55 0,transparent 70%),var(--bg);color:var(--text);font:400 16px/1.6 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:Unbounded,Impact,sans-serif;font-weight:700;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font:700 17px Unbounded,sans-serif}.logo svg{width:34px;height:34px}.logo span{color:var(--accent2)}
+nav div:last-child a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;margin-left:14px}
+.hero{padding:48px 0 38px}
+h1{font-size:clamp(30px,8.6vw,56px);line-height:1.08}
+h1 span{color:var(--accent2)}
+.hero p{color:var(--muted);max-width:48ch;margin:14px 0 22px}
+.connect{display:flex;gap:10px;flex-wrap:wrap}
+.ip{flex:1 1 230px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);padding:13px 14px;font:600 16px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+button,.btn{font:800 15px Manrope,sans-serif;background:var(--accent);color:var(--ink);border:0;padding:13px 20px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+button.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.hint{font-size:13px;color:var(--muted);margin-top:8px;min-height:20px}
+section{padding:32px 0;border-top:1px solid var(--line)}
+h2{font-size:22px;margin-bottom:16px}
+.tiers{display:grid;gap:12px}
+.tier{background:var(--panel);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column}
+.tier.vip{border-color:var(--accent)}
+.tier.pre{border-color:var(--accent2);box-shadow:inset 0 3px 0 var(--accent2)}
+.tier h3{font-size:18px}
+.price{font:800 26px Manrope,sans-serif;margin:6px 0 10px}.price small{font-size:13px;color:var(--muted);font-weight:600}
+.tier ul{margin:0 0 16px;padding-left:18px;color:var(--muted);font-size:14.5px;flex:1}.tier li{margin:4px 0}
+.tier li b{color:var(--text)}
+.demo{background:var(--panel);border:1px solid var(--line);padding:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+label{font-size:14px;color:var(--muted);font-weight:600}
+input[type=text]{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:10px 12px;font:600 15px Manrope,sans-serif;width:170px}
+input[type=color]{width:46px;height:42px;border:1px solid var(--line);background:var(--bg);padding:2px;cursor:pointer}
+.chat{background:#030710;border:1px solid var(--line);padding:12px 14px;font:600 15px ui-monospace,Menlo,Consolas,monospace;margin-bottom:14px}
+.chat .tag{color:var(--accent2)}
+.stage{position:relative;height:74px;background:#030710;border:1px solid var(--line);margin-bottom:12px;overflow:hidden}
+.pop{position:absolute;left:50%;top:44px;font:800 26px Manrope,sans-serif;transform:translateX(-50%);opacity:0;pointer-events:none}
+.pop.go{animation:rise .9s ease-out}
+@keyframes rise{0%{opacity:1;top:44px}100%{opacity:0;top:2px}}
+.steps{margin:0;padding-left:20px;color:var(--muted)}.steps li{margin:8px 0}.steps b{color:var(--text)}
+code{background:var(--panel);border:1px solid var(--line);padding:1px 6px;font-size:14px}
+details{background:var(--panel);border:1px solid var(--line);padding:12px 14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:800}details p{margin:8px 0 0;color:var(--muted);font-size:14.5px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+footer{padding:24px 0 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media (min-width:680px){.tiers{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pop.go{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M3 40C13 25 34 22 46 30L61 19 56 36 62 51 46 43C34 51 13 50 3 40Z" fill="#2AA7FF"/><path d="M25 28 33 9 39 30Z" fill="#6FE0FF"/><path d="M11 42C20 47 32 47 42 42" fill="none" stroke="#04111F" stroke-width="2" stroke-linecap="round"/><circle cx="13" cy="36" r="2" fill="#04111F"/><path d="M25 34v5M30 34v5M35 34v5" stroke="#04111F" stroke-width="1.6" stroke-linecap="round"/></svg>CS<span>shark</span>Free</div>
+<div><a href="#tarifs">Тарифи</a><a href="#demo">Демо</a><a href="#join">Вхід</a></div>
+</nav>
+
+<header class="hero">
+<h1>CS<span>shark</span>Free: сервер CS2 без читерів</h1>
+<p>Українська спільнота, чесна адміністрація і VIP із власними звуками, показом урону та кольоровим ніком.</p>
+<div class="connect"><div class="ip" id="ip"></div><button id="copy" type="button">Скопіювати</button></div>
+<div class="hint" id="hint" role="status"></div>
+</header>
+
+<section id="tarifs"><h2>Тарифи</h2>
+<div class="tiers">
+<div class="tier"><h3>Free</h3><div class="price">0 ₴</div>
+<ul><li>Вхід на всі режими</li><li>Статистика й ранги</li><li>Клани та івенти</li></ul>
+<a class="btn alt" href="#join" style="background:transparent;color:var(--text);border:1px solid var(--line)">Грати безкоштовно</a></div>
+
+<div class="tier vip"><h3>VIP</h3><div class="price">100 ₴ <small>/ місяць</small></div>
+<ul><li>Тег <b>[VIP]</b> у чаті</li><li>Власний звук пострілу, влучання та хедшоту</li><li>Показ урону при влучанні</li><li>Різнокольоровий нік на твій вибір</li><li>Слот поза чергою</li></ul>
+<a class="btn" href="#buy">Купити VIP</a></div>
+
+<div class="tier pre"><h3>Premium</h3><div class="price">200 ₴ <small>/ місяць</small></div>
+<ul><li><b>Усе з VIP</b></li><li>Кастомні скіни CSsharkFree</li><li>Тег <b>[PREMIUM]</b></li><li>Закриті івенти й турніри</li></ul>
+<a class="btn" href="#buy">Купити Premium</a></div>
+</div></section>
+
+<section id="demo"><h2>Спробуй VIP-перки</h2>
+<div class="demo">
+<div class="row"><label for="nick">Нік</label><input id="nick" type="text" maxlength="16" value="Shark"><label for="col">Колір</label><input id="col" type="color" value="#2AA7FF"></div>
+<div class="chat" id="chat"></div>
+<div class="stage" aria-hidden="true"><div class="pop" id="pop"></div></div>
+<div class="row" style="margin:0"><button type="button" id="hit">Влучання</button><button type="button" id="hs" class="alt">Хедшот</button></div>
+<div class="hint">Звуки в грі можна замінити на власні. Це лише приклад.</div>
+</div></section>
+
+<section id="join"><h2>Як підключитися</h2>
+<ol class="steps">
+<li>Запусти <b>CS2</b> і відкрий консоль клавішею <code>~</code>.</li>
+<li>Встав команду з кнопки вище: <code>connect IP:порт</code>.</li>
+<li>Натисни Enter і вибери команду. Усе, ти на сервері.</li>
+</ol></section>
+
+<section id="buy"><h2>Як купити VIP чи Premium</h2>
+<ol class="steps">
+<li>Напиши нам у Telegram чи Discord, який тариф потрібен.</li>
+<li>Надішли свій <b>SteamID</b> і бажаний колір ніка.</li>
+<li>Після оплати VIP вмикається на 30 днів.</li></ol>
+<div class="links"><a class="btn" href="#">Telegram</a><a class="btn alt" style="background:transparent;color:var(--text);border:1px solid var(--line)" href="#">Discord</a></div>
+</section>
+
+<section><h2>Питання</h2>
+<details><summary>Чи можна грати без оплати?</summary><p>Так. Free дає повний доступ до всіх режимів, VIP лише додає зручності.</p></details>
+<details><summary>Що буде, коли місяць закінчиться?</summary><p>Привілеї вимкнуться. Продовжити можна в будь-який момент, нік і кольори збережемо.</p></details>
+<details><summary>Правила сервера</summary><p>Без читів і образ, не псуй гру команді, слухай адміністрацію. За читерство бан назавжди.</p></details>
+</section>
+<footer>CSsharkFree. Не пов’язаний з Valve.</footer>
+</div>
+
+<script>
+// Встав сюди справжню адресу сервера, наприклад '185.10.20.30:27015'
+var SERVER_IP='';
+var ipEl=document.getElementById('ip'),copyBtn=document.getElementById('copy'),hint=document.getElementById('hint');
+if(SERVER_IP){ipEl.textContent='connect '+SERVER_IP}else{ipEl.textContent='IP сервера скоро з’явиться';copyBtn.disabled=true}
+copyBtn.addEventListener('click',function(){
+var t=ipEl.textContent;
+function ok(){hint.textContent='Скопійовано. Встав у консоль CS2.'}
+function no(){hint.textContent='Не вдалося скопіювати. Виділи текст вручну.'}
+try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}
+});
+var nick=document.getElementById('nick'),col=document.getElementById('col'),chat=document.getElementById('chat');
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function draw(){chat.innerHTML='<span class="tag">[VIP]</span> <span style="color:'+col.value+'">'+esc(nick.value||'Shark')+'</span>: gg wp'}
+nick.addEventListener('input',draw);col.addEventListener('input',draw);draw();
+var ac;
+function beep(f,d){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.stop(ac.currentTime+d)}catch(e){}}
+var pop=document.getElementById('pop');
+function show(txt,c){pop.textContent=txt;pop.style.color=c;pop.classList.remove('go');void pop.offsetWidth;pop.classList.add('go')}
+document.getElementById('hit').addEventListener('click',function(){beep(520,.12);show('−27','#6FE0FF')});
+document.getElementById('hs').addEventListener('click',function(){beep(900,.1);setTimeout(function(){beep(1300,.18)},90);show('−100 хедшот','#FF6B6B')});
+</script>
+</body>
+</html>
